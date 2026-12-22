@@ -1,0 +1,679 @@
+{
+ "columns": 64,
+ "props": [
+  {
+   "name": "wood_dark",
+   "r": 108,
+   "g": 78,
+   "b": 54,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "wood",
+   "r": 142,
+   "g": 100,
+   "b": 66,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "wood_light",
+   "r": 176,
+   "g": 132,
+   "b": 88,
+   "roughness": 0.75,
+   "metallic": 0
+  },
+  {
+   "name": "bamboo",
+   "r": 158,
+   "g": 146,
+   "b": 84,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "thatch",
+   "r": 150,
+   "g": 122,
+   "b": 74,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "leaf_dark",
+   "r": 40,
+   "g": 76,
+   "b": 34,
+   "roughness": 0.92,
+   "metallic": 0
+  },
+  {
+   "name": "leaf",
+   "r": 64,
+   "g": 108,
+   "b": 42,
+   "roughness": 0.88,
+   "metallic": 0
+  },
+  {
+   "name": "leaf_light",
+   "r": 98,
+   "g": 130,
+   "b": 54,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "palm_leaf",
+   "r": 78,
+   "g": 118,
+   "b": 46,
+   "roughness": 0.72,
+   "metallic": 0
+  },
+  {
+   "name": "trunk",
+   "r": 126,
+   "g": 102,
+   "b": 78,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "palm_trunk",
+   "r": 134,
+   "g": 114,
+   "b": 92,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "rock_dark",
+   "r": 62,
+   "g": 62,
+   "b": 60,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "rock",
+   "r": 112,
+   "g": 108,
+   "b": 100,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "limestone",
+   "r": 206,
+   "g": 192,
+   "b": 164,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "moss",
+   "r": 70,
+   "g": 88,
+   "b": 42,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "sand",
+   "r": 222,
+   "g": 200,
+   "b": 158,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "concrete",
+   "r": 150,
+   "g": 148,
+   "b": 142,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "concrete_dark",
+   "r": 96,
+   "g": 96,
+   "b": 94,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "plaster_white",
+   "r": 226,
+   "g": 222,
+   "b": 210,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "plaster_cream",
+   "r": 222,
+   "g": 200,
+   "b": 154,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "plaster_teal",
+   "r": 92,
+   "g": 156,
+   "b": 150,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "plaster_pink",
+   "r": 206,
+   "g": 138,
+   "b": 128,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "plaster_yellow",
+   "r": 222,
+   "g": 178,
+   "b": 78,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "name": "roof_tile",
+   "r": 158,
+   "g": 78,
+   "b": 50,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "roof_zinc",
+   "r": 142,
+   "g": 150,
+   "b": 154,
+   "roughness": 0.5,
+   "metallic": 0.5
+  },
+  {
+   "name": "rust",
+   "r": 132,
+   "g": 74,
+   "b": 44,
+   "roughness": 0.85,
+   "metallic": 0.1
+  },
+  {
+   "name": "metal",
+   "r": 182,
+   "g": 186,
+   "b": 190,
+   "roughness": 0.35,
+   "metallic": 0.85
+  },
+  {
+   "name": "metal_dark",
+   "r": 66,
+   "g": 70,
+   "b": 76,
+   "roughness": 0.45,
+   "metallic": 0.7
+  },
+  {
+   "name": "rubber",
+   "r": 30,
+   "g": 30,
+   "b": 32,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "glass_dark",
+   "r": 28,
+   "g": 42,
+   "b": 52,
+   "roughness": 0.12,
+   "metallic": 0
+  },
+  {
+   "name": "glass_lit",
+   "r": 255,
+   "g": 214,
+   "b": 138,
+   "roughness": 0.3,
+   "metallic": 0
+  },
+  {
+   "name": "red",
+   "r": 190,
+   "g": 42,
+   "b": 36,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "orange",
+   "r": 236,
+   "g": 118,
+   "b": 30,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "yellow",
+   "r": 244,
+   "g": 188,
+   "b": 40,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "green",
+   "r": 40,
+   "g": 132,
+   "b": 78,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "blue",
+   "r": 34,
+   "g": 104,
+   "b": 178,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "navy",
+   "r": 22,
+   "g": 40,
+   "b": 76,
+   "roughness": 0.5,
+   "metallic": 0
+  },
+  {
+   "name": "white",
+   "r": 240,
+   "g": 240,
+   "b": 236,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "black",
+   "r": 26,
+   "g": 26,
+   "b": 28,
+   "roughness": 0.5,
+   "metallic": 0
+  },
+  {
+   "name": "croc",
+   "r": 92,
+   "g": 98,
+   "b": 62,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "fur_orange",
+   "r": 164,
+   "g": 82,
+   "b": 34,
+   "roughness": 0.95,
+   "metallic": 0
+  },
+  {
+   "name": "beak",
+   "r": 232,
+   "g": 158,
+   "b": 42,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "plastic_clear",
+   "r": 170,
+   "g": 204,
+   "b": 212,
+   "roughness": 0.2,
+   "metallic": 0
+  },
+  {
+   "name": "plastic_bag",
+   "r": 206,
+   "g": 60,
+   "b": 54,
+   "roughness": 0.35,
+   "metallic": 0
+  },
+  {
+   "name": "neon_cyan",
+   "r": 90,
+   "g": 232,
+   "b": 236,
+   "roughness": 0.3,
+   "metallic": 0
+  },
+  {
+   "name": "foam_white",
+   "r": 246,
+   "g": 250,
+   "b": 250,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "brick",
+   "r": 164,
+   "g": 88,
+   "b": 62,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "mud",
+   "r": 98,
+   "g": 74,
+   "b": 48,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "craft_primary",
+   "r": 236,
+   "g": 118,
+   "b": 30,
+   "roughness": 0.32,
+   "metallic": 0
+  },
+  {
+   "name": "craft_secondary",
+   "r": 240,
+   "g": 240,
+   "b": 236,
+   "roughness": 0.32,
+   "metallic": 0
+  },
+  {
+   "name": "craft_accent",
+   "r": 18,
+   "g": 96,
+   "b": 120,
+   "roughness": 0.32,
+   "metallic": 0
+  },
+  {
+   "name": "craft_deck",
+   "r": 52,
+   "g": 56,
+   "b": 62,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "shaft",
+   "r": 34,
+   "g": 36,
+   "b": 40,
+   "roughness": 0.35,
+   "metallic": 0
+  },
+  {
+   "name": "blade",
+   "r": 244,
+   "g": 188,
+   "b": 40,
+   "roughness": 0.4,
+   "metallic": 0
+  },
+  {
+   "name": "strap",
+   "r": 24,
+   "g": 26,
+   "b": 30,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "temple",
+   "r": 134,
+   "g": 92,
+   "b": 72,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "gold",
+   "r": 222,
+   "g": 172,
+   "b": 70,
+   "roughness": 0.3,
+   "metallic": 0.7
+  },
+  {
+   "name": "cloth_poleng",
+   "r": 52,
+   "g": 52,
+   "b": 54,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "name": "skin",
+   "r": 168,
+   "g": 112,
+   "b": 78,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "skin_shade",
+   "r": 140,
+   "g": 82,
+   "b": 60,
+   "roughness": 0.5,
+   "metallic": 0
+  },
+  {
+   "name": "shark",
+   "r": 112,
+   "g": 124,
+   "b": 132,
+   "roughness": 0.35,
+   "metallic": 0
+  },
+  {
+   "name": "dolphin",
+   "r": 138,
+   "g": 160,
+   "b": 178,
+   "roughness": 0.25,
+   "metallic": 0
+  },
+  {
+   "name": "shell",
+   "r": 84,
+   "g": 66,
+   "b": 40,
+   "roughness": 0.5,
+   "metallic": 0
+  },
+  {
+   "name": "shell_light",
+   "r": 126,
+   "g": 124,
+   "b": 74,
+   "roughness": 0.55,
+   "metallic": 0
+  }
+ ],
+ "character": [
+  {
+   "name": "skin",
+   "r": 176,
+   "g": 118,
+   "b": 82,
+   "roughness": 0.55,
+   "metallic": 0
+  },
+  {
+   "name": "lips",
+   "r": 150,
+   "g": 84,
+   "b": 72,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "hair",
+   "r": 24,
+   "g": 18,
+   "b": 16,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "name": "eye_white",
+   "r": 236,
+   "g": 234,
+   "b": 228,
+   "roughness": 0.2,
+   "metallic": 0
+  },
+  {
+   "name": "iris",
+   "r": 52,
+   "g": 32,
+   "b": 22,
+   "roughness": 0.1,
+   "metallic": 0
+  },
+  {
+   "name": "brow",
+   "r": 28,
+   "g": 20,
+   "b": 18,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "top",
+   "r": 18,
+   "g": 128,
+   "b": 134,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "top_accent",
+   "r": 240,
+   "g": 168,
+   "b": 40,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "bottom",
+   "r": 30,
+   "g": 34,
+   "b": 42,
+   "roughness": 0.7,
+   "metallic": 0
+  },
+  {
+   "name": "bottom_accent",
+   "r": 240,
+   "g": 168,
+   "b": 40,
+   "roughness": 0.7,
+   "metallic": 0
+  },
+  {
+   "name": "vest",
+   "r": 230,
+   "g": 92,
+   "b": 34,
+   "roughness": 0.65,
+   "metallic": 0
+  },
+  {
+   "name": "vest_strap",
+   "r": 28,
+   "g": 30,
+   "b": 34,
+   "roughness": 0.7,
+   "metallic": 0
+  },
+  {
+   "name": "helmet",
+   "r": 240,
+   "g": 240,
+   "b": 236,
+   "roughness": 0.25,
+   "metallic": 0
+  },
+  {
+   "name": "helmet_accent",
+   "r": 18,
+   "g": 128,
+   "b": 134,
+   "roughness": 0.25,
+   "metallic": 0
+  },
+  {
+   "name": "shoe",
+   "r": 34,
+   "g": 36,
+   "b": 40,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "glove",
+   "r": 34,
+   "g": 36,
+   "b": 40,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "name": "legging",
+   "r": 30,
+   "g": 32,
+   "b": 38,
+   "roughness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "webbing",
+   "r": 20,
+   "g": 104,
+   "b": 118,
+   "roughness": 0.7,
+   "metallic": 0
+  },
+  {
+   "name": "buckle",
+   "r": 24,
+   "g": 25,
+   "b": 28,
+   "roughness": 0.35,
+   "metallic": 0
+  },
+  {
+   "name": "whistle",
+   "r": 250,
+   "g": 128,
+   "b": 24,
+   "roughness": 0.35,
+   "metallic": 0
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+name: Installers
+
+# Builds the installers for Windows, Linux and macOS, starts each one, and for a tag v* puts them into a draft release.
+# The Android package is signed and tried on a device by hand, then added: see docs/en/building.md.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  build:
+    name: ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64 }
+          # The oldest runner, so that the program also starts on distributions with an older glibc.
+          - { os: ubuntu-22.04, rid: linux-x64 }
+          - { os: macos-latest, rid: osx-arm64 }
+          - { os: macos-latest, rid: osx-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil xvfb imagemagick mesa-vulkan-drivers
+
+      - name: Publish the game
+        run: |
+          dotnet publish src/IndoWildWater.Desktop -c Release -r ${{ matrix.rid }} --self-contained -p:PublishReadyToRun=true -p:DebugType=none -o dist/app
+          rm -f dist/app/*.pdb dist/app/*.xml
+          echo "VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)" >> "$GITHUB_ENV"
+
+      - name: Rules of the game
+        if: matrix.rid != 'osx-x64'
+        run: dotnet test tests/IndoWildWater.Tests -c Release --filter "FullyQualifiedName~SurfTests|FullyQualifiedName~RiverTests|FullyQualifiedName~DataTests"
+
+      - name: Installer (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          [ -f "$iscc" ] || choco install innosetup --no-progress -y
+          MSYS_NO_PATHCONV=1 "$iscc" /Q "/DVersion=$VERSION" "/DSource=$(cygpath -w "$PWD/dist/app")" "/DOutput=$(cygpath -w "$PWD/dist/out")" 'packaging\windows\setup.iss'
+
+      - name: Installer (Linux)
+        if: runner.os == 'Linux'
+        run: bash packaging/linux/build.sh "$VERSION" dist/app dist/out
+
+      - name: Installer (macOS)
+        if: runner.os == 'macOS'
+        run: bash packaging/macos/build.sh "$VERSION" "$(echo ${{ matrix.rid }} | cut -d- -f2)" dist/app dist/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.rid }}
+          path: dist/out/*
+          if-no-files-found: error
+
+      - name: Install and play (Linux)
+        if: runner.os == 'Linux'
+        timeout-minutes: 8
+        run: |
+          mkdir -p dist/look
+          sudo apt-get install -y ./dist/out/*.deb
+          cat > play.sh <<'END'
+          indo-wild-water --profile "$PWD/dist/profile" --play citarik:RiverRace:raft --bench 40 > dist/look/bench.txt 2>&1 &
+          game=$!
+          sleep 35; import -window root dist/look/linux-run.png || true
+          wait $game
+          END
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" bash play.sh || echo "ended with $?" >> dist/look/bench.txt
+          cat dist/look/bench.txt
+          grep -q "fps" dist/look/bench.txt
+
+      - name: Install and play (macOS)
+        if: runner.os == 'macOS'
+        timeout-minutes: 8
+        run: |
+          mkdir -p dist/look
+          hdiutil attach dist/out/*.dmg -nobrowse -quiet
+          cp -R "/Volumes/Indo Wild Water/Indo Wild Water.app" "$RUNNER_TEMP/"
+          "$RUNNER_TEMP/Indo Wild Water.app/Contents/MacOS/IndoWildWater" --profile "$PWD/dist/profile" --play citarik:RiverRace:raft --bench 40 > dist/look/bench.txt 2>&1 &
+          game=$!
+          sleep 35; screencapture -x dist/look/macos-run.png || true
+          ( sleep 180; kill $game 2>/dev/null ) &
+          wait $game || echo "ended with $?" >> dist/look/bench.txt
+          cat dist/look/bench.txt
+          grep -q "fps" dist/look/bench.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os != 'Windows'
+        with:
+          name: look-${{ matrix.rid }}
+          path: dist/look
+          if-no-files-found: ignore
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: out
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la out
+          gh release create "$GITHUB_REF_NAME" out/* --draft --title "Indo Wild Water ${GITHUB_REF_NAME#v}" --notes-file packaging/RELEASE_NOTES.md

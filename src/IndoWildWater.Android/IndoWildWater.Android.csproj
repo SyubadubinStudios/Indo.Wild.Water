@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Android 8 and later. The native core comes with the Three.Net package. See docs/en/building.md. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>IndoWildWater.Droid</RootNamespace>
+    <ApplicationId>com.syubadubin.indowildwater</ApplicationId>
+    <ApplicationTitle>Indo Wild Water</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <NativeCore Condition="'$(ThreeNetRoot)' != ''">$(ThreeNetRoot)\rust\target</NativeCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IndoWildWater.UI\IndoWildWater.UI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="..\..\assets\**\*" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Only when building against the source of the library: what cargo ndk made there. -->
+    <AndroidNativeLibrary Include="$(NativeCore)\aarch64-linux-android\release\libthreenet_core.so" Abi="arm64-v8a" Condition="'$(NativeCore)' != '' and Exists('$(NativeCore)\aarch64-linux-android\release\libthreenet_core.so')" />
+    <AndroidNativeLibrary Include="$(NativeCore)\x86_64-linux-android\release\libthreenet_core.so" Abi="x86_64" Condition="'$(NativeCore)' != '' and Exists('$(NativeCore)\x86_64-linux-android\release\libthreenet_core.so')" />
+  </ItemGroup>
+
+</Project>

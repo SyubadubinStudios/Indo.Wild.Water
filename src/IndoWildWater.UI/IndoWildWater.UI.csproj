@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Every screen of the game. The desktop and Android heads only start it. -->
+  <PropertyGroup>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IndoWildWater.Core\IndoWildWater.Core.csproj" />
+    <ProjectReference Include="..\IndoWildWater.Game\IndoWildWater.Game.csproj" />
+    <PackageReference Include="ThreeNet.Avalonia" Version="$(ThreeNetVersion)" Condition="'$(ThreeNetRoot)' == ''" />
+    <ProjectReference Include="$(ThreeNetRoot)\src\ThreeNet.Avalonia\ThreeNet.Avalonia.csproj" Condition="'$(ThreeNetRoot)' != ''" />
+  </ItemGroup>
+
+</Project>

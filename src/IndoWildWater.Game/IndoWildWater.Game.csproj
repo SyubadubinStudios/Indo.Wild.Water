@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IndoWildWater.Core\IndoWildWater.Core.csproj" />
+    <PackageReference Include="ThreeNet" Version="$(ThreeNetVersion)" Condition="'$(ThreeNetRoot)' == ''" />
+    <ProjectReference Include="$(ThreeNetRoot)\src\ThreeNet\ThreeNet.csproj" Condition="'$(ThreeNetRoot)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="IndoWildWater.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>IndoWildWater.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- For the managed wave shapes only: nothing in Core opens a window or a renderer. -->
+    <PackageReference Include="ThreeNet" Version="$(ThreeNetVersion)" Condition="'$(ThreeNetRoot)' == ''" />
+    <ProjectReference Include="$(ThreeNetRoot)\src\ThreeNet\ThreeNet.csproj" Condition="'$(ThreeNetRoot)' != ''" />
+  </ItemGroup>
+
+</Project>

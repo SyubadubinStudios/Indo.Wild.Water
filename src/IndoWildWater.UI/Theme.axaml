@@ -1,0 +1,250 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <SolidColorBrush x:Key="Ink">#07303B</SolidColorBrush>
+    <SolidColorBrush x:Key="SoftInk">#3E6671</SolidColorBrush>
+    <SolidColorBrush x:Key="Foam">#E9F5F1</SolidColorBrush>
+    <SolidColorBrush x:Key="Paper">#F8FCFB</SolidColorBrush>
+    <SolidColorBrush x:Key="Line">#A3D8D3</SolidColorBrush>
+    <SolidColorBrush x:Key="Deep">#157284</SolidColorBrush>
+    <SolidColorBrush x:Key="Marigold">#F5A81C</SolidColorBrush>
+    <SolidColorBrush x:Key="MarigoldHover">#FFBC42</SolidColorBrush>
+    <SolidColorBrush x:Key="White">#F2FBF8</SolidColorBrush>
+  </Styles.Resources>
+
+  <!-- Type -->
+  <Style Selector="TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="LineHeight" Value="22" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontFamily" Value="avares://IndoWildWater.UI/Assets/Fonts#Unbounded" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="66" />
+    <Setter Property="LineHeight" Value="66" />
+    <Setter Property="LetterSpacing" Value="-3" />
+  </Style>
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontFamily" Value="avares://IndoWildWater.UI/Assets/Fonts#Unbounded" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="32" />
+    <Setter Property="LineHeight" Value="38" />
+    <Setter Property="LetterSpacing" Value="-1" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontFamily" Value="avares://IndoWildWater.UI/Assets/Fonts#Unbounded" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="LineHeight" Value="25" />
+    <Setter Property="LetterSpacing" Value="-0.4" />
+  </Style>
+  <Style Selector="TextBlock.h3">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style Selector="TextBlock.lead">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="LineHeight" Value="27" />
+  </Style>
+  <Style Selector="TextBlock.small">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="18" />
+  </Style>
+  <Style Selector="TextBlock.soft">
+    <Setter Property="Foreground" Value="{StaticResource SoftInk}" />
+  </Style>
+  <Style Selector="TextBlock.figure">
+    <Setter Property="FontFeatures" Value="tnum" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+  </Style>
+  <Style Selector="TextBlock.light">
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+
+  <!-- Surfaces -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{StaticResource Paper}" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="22,18" />
+  </Style>
+  <Style Selector="Border.plate">
+    <Setter Property="Background" Value="#A8062A35" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="16,10" />
+  </Style>
+
+  <!-- Buttons: one shape, a lobe. -->
+  <Style Selector="Button">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="20,10" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Background" Value="#CFEAE6" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="BorderThickness" Value="2.5" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="RenderTransform" Value="none" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#A3D8D3" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#66BDBF" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+  </Style>
+  <Style Selector="Button:pressed">
+    <Setter Property="RenderTransform" Value="none" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#DCEBE8" />
+    <Setter Property="Foreground" Value="#6D8D95" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+  </Style>
+
+  <Style Selector="Button.go">
+    <Setter Property="Background" Value="{StaticResource Marigold}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="Padding" Value="30,14" />
+    <Setter Property="CornerRadius" Value="28" />
+    <Setter Property="MinHeight" Value="56" />
+  </Style>
+  <Style Selector="Button.go:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource MarigoldHover}" />
+  </Style>
+  <Style Selector="Button.go:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#DF9309" />
+  </Style>
+
+  <Style Selector="Button.round">
+    <Setter Property="MinWidth" Value="46" />
+    <Setter Property="MinHeight" Value="46" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="23" />
+    <Setter Property="FontSize" Value="20" />
+  </Style>
+
+  <!-- A line of text that is a way somewhere. -->
+  <Style Selector="Button.row">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="16,9" />
+    <Setter Property="CornerRadius" Value="18" />
+  </Style>
+  <Style Selector="Button.row:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#CFEAE6" />
+  </Style>
+  <Style Selector="Button.row.chosen">
+    <Setter Property="Background" Value="{StaticResource Ink}" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+  <Style Selector="Button.row.chosen:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Ink}" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+  <Style Selector="Button.row.chosen:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{StaticResource Marigold}" />
+  </Style>
+
+  <Style Selector="Button.dark">
+    <Setter Property="Background" Value="#B4062A35" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+  <Style Selector="Button.dark:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#0C5163" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+  <Style Selector="Button.dark:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#157284" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+  </Style>
+  <Style Selector="Button.dark:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{StaticResource Marigold}" />
+  </Style>
+
+  <!-- Choices -->
+  <Style Selector="ToggleButton.chip">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="CornerRadius" Value="19" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="15,6" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Background" Value="#CFEAE6" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="BorderThickness" Value="2.5" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="ToggleButton.chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#A3D8D3" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Ink}" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+  </Style>
+  <Style Selector="ToggleButton.chip:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#DCEBE8" />
+    <Setter Property="Foreground" Value="#6D8D95" />
+  </Style>
+  <Style Selector="ToggleButton.chip:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{StaticResource Marigold}" />
+  </Style>
+
+  <!-- A swatch shows its own colour; choosing it draws a contour around it. -->
+  <Style Selector="ToggleButton.swatch">
+    <Setter Property="MinWidth" Value="42" />
+    <Setter Property="MinHeight" Value="42" />
+    <Setter Property="Width" Value="42" />
+    <Setter Property="Height" Value="42" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="CornerRadius" Value="21" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ToggleButton.swatch:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Paper}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+  </Style>
+  <Style Selector="ToggleButton.swatch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#A3D8D3" />
+  </Style>
+  <Style Selector="ToggleButton.swatch:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <Style Selector="ToggleSwitch">
+    <Setter Property="OnContent" Value="" />
+    <Setter Property="OffContent" Value="" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="16,10" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{StaticResource Ink}" />
+    <Setter Property="Foreground" Value="{StaticResource White}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+</Styles>

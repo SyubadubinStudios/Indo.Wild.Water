@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IndoWildWater.Core/IndoWildWater.Core.csproj" />
+    <Project Path="src/IndoWildWater.Game/IndoWildWater.Game.csproj" />
+    <Project Path="src/IndoWildWater.UI/IndoWildWater.UI.csproj" />
+    <Project Path="src/IndoWildWater.Desktop/IndoWildWater.Desktop.csproj" />
+    <Project Path="src/IndoWildWater.Android/IndoWildWater.Android.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IndoWildWater.Tests/IndoWildWater.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IndoWildWater.Shots/IndoWildWater.Shots.csproj" />
+    <Project Path="tools/IndoWildWater.Screens/IndoWildWater.Screens.csproj" />
+  </Folder>
+</Solution>

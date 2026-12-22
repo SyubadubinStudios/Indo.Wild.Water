@@ -1,0 +1,14 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="IndoWildWater.UI.App"
+             Name="Indo Wild Water"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#157284" RegionColor="#E9F5F1" ErrorText="#A63D24" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://IndoWildWater.UI/Theme.axaml" />
+  </Application.Styles>
+</Application>
