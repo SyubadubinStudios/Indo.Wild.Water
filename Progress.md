@@ -15,7 +15,7 @@ What comes next is in [PLAN.md](PLAN.md). Rencana berikutnya ada di [PLAN.md](PL
 - Game: sea and river stages, four times of day and five kinds of weather, animals, villages and boats, characters posed by
   inverse kinematics, sound and music synthesised at start-up, four quality levels.
 - Interface: 13 screens, HUD, touch pad, gamepad, photo mode, Indonesian and English.
-- Three.Net 0.14.0: open sea, breaking waves with a real barrel, rivers, wakes, water detail, baked sky, pipelined pixel
+- Three.Net 0.14.1: open sea, breaking waves with a real barrel, rivers, wakes, water detail, baked sky, pipelined pixel
   readback, cheaper skinning, sound on Android. Released on NuGet, described in the `Progress.md` of that repository.
 - Installers for Windows, macOS, Linux and Android; pictures and captions for social media in `docs/marketing`.
 - Tools to take every picture in the documentation, and scripts for every model and texture.
@@ -56,7 +56,9 @@ resolution:
 - High and Ultra do not reach 60 frames per second on this chip, and no faster one was available.
 - Android installs, starts, draws and opens its sound, but is too slow on that tablet to play well. No fast phone was
   available.
-- macOS and Linux: built and started by the release workflow only; nobody has played on a real Mac or Linux machine.
+- macOS and Linux: the release workflow installs the package and lets the game play itself. On GitHub's virtual Macs it ran
+  at 45 (Apple silicon) and 38 (Intel build) frames per second, quality Medium. Nobody has played on a real Mac or Linux
+  machine yet.
 - Nobody has listened to the sound; tests measure loudness, clipping and seams only.
 - Nobody but scripted riders has played whole runs.
 - No online play.
@@ -71,7 +73,7 @@ resolution:
 - Game: panggung laut dan sungai, empat waktu dan lima cuaca, satwa, kampung, dan perahu, karakter yang posenya dihitung dengan
   kinematika terbalik, suara dan musik yang disintesis saat dinyalakan, empat tingkat kualitas.
 - Antarmuka: 13 layar, HUD, kendali sentuh, gamepad, mode foto, bahasa Indonesia dan Inggris.
-- Three.Net 0.14.0: laut terbuka, ombak pecah dengan barrel sungguhan, sungai, jejak perahu, rincian air, langit yang
+- Three.Net 0.14.1: laut terbuka, ombak pecah dengan barrel sungguhan, sungai, jejak perahu, rincian air, langit yang
   dipanggang, pembacaan piksel bertahap, skinning yang lebih murah, suara di Android. Sudah dirilis di NuGet, dijelaskan di
   `Progress.md` repositori itu.
 - Installer untuk Windows, macOS, Linux, dan Android; gambar dan keterangan untuk media sosial di `docs/marketing`.
@@ -94,7 +96,9 @@ Sedang mencapainya di Uluwatu, 51,8 di Citarik, dan 57,3 di Mamberamo; Tinggi ha
 - Tinggi dan Ultra tidak mencapai 60 frame per detik di chip ini, dan tidak ada yang lebih cepat untuk mencobanya.
 - Di Android gim terpasang, menyala, tergambar, dan membuka suaranya, tetapi terlalu lambat di tablet itu untuk dinikmati. Tidak ada
   ponsel kencang untuk mencobanya.
-- macOS dan Linux: hanya dibangun dan dinyalakan oleh alur rilis; belum ada yang memainkannya di Mac atau mesin Linux sungguhan.
+- macOS dan Linux: alur rilis memasang paketnya lalu membiarkan gim bermain sendiri. Di Mac virtual GitHub gim berjalan 45
+  (Apple silicon) dan 38 (versi Intel) frame per detik, kualitas Sedang. Belum ada yang memainkannya di Mac atau mesin
+  Linux sungguhan.
 - Suaranya belum didengarkan siapa pun; pengujian hanya mengukur kekerasan, clipping, dan sambungan.
 - Selain pemain buatan, belum ada yang memainkannya dari awal sampai akhir.
 - Belum ada permainan daring.

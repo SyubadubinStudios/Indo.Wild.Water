@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <ThreeNetVersion>0.14.0</ThreeNetVersion>
+    <ThreeNetVersion>0.14.1</ThreeNetVersion>
     <!-- Empty: use the packages. To try a change to Three.Net itself, point it at a working copy of the library
          with -p:ThreeNetRoot=... or the THREENET_ROOT variable. -->
     <ThreeNetRoot Condition="'$(ThreeNetRoot)' == ''">$(THREENET_ROOT)</ThreeNetRoot>
