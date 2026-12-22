@@ -43,7 +43,7 @@ Priority: optional
 Maintainer: Syubadubin Studios <noreply@github.com>
 Homepage: https://github.com/SyubadubinStudios/Indo.Wild.Water
 Installed-Size: $(du -sk "$deb/opt" | cut -f1)
-Depends: libc6, libstdc++6, libx11-6, libice6, libsm6, libfontconfig1, libudev1, libasound2 | libasound2t64, libvulkan1
+Depends: libc6 (>= 2.39), libstdc++6, libx11-6, libice6, libsm6, libfontconfig1, libudev1, libasound2 | libasound2t64, libvulkan1
 Recommends: mesa-vulkan-drivers
 Description: Surfing, rafting and kayaking across Indonesia
  A 3D water sports game: barrels at Uluwatu, rapids on the Asahan, crocodile water on the Mamberamo.

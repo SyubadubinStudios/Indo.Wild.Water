@@ -46,8 +46,8 @@ Gratis untuk semua sistem, dari **[rilis terbaru](https://github.com/SyubadubinS
 |---|---|---|
 | Windows 10 atau 11, 64 bit | `…-windows-x64-setup.exe` | Jalankan. Tidak perlu administrator. Kalau SmartScreen menahan: *Info selengkapnya*, *Tetap jalankan* |
 | macOS 14 ke atas | `…-macos-arm64.dmg` (Apple silicon), `…-macos-x64.dmg` (Intel) | Seret gim ke Applications. Saat pertama kali: *System Settings, Privacy & Security, Open Anyway* |
-| Ubuntu, Debian | `…-linux-x64.deb` | `sudo apt install ./IndoWildWater-*.deb` |
-| Linux lain | `…-linux-x64.AppImage` | Beri izin dengan `chmod +x`, lalu jalankan. Perlu driver Vulkan |
+| Ubuntu 24.04, Debian 13 ke atas | `…-linux-x64.deb` | `sudo apt install ./IndoWildWater-*.deb` |
+| Linux lain | `…-linux-x64.AppImage` | Beri izin dengan `chmod +x`, lalu jalankan. Perlu glibc 2.39 (Fedora 40, Mint 22) dan driver Vulkan |
 | Android 8 ke atas | `…-android.apk` | Buka dan izinkan pemasangannya |
 
 Peringatan itu muncul karena paketnya tidak ditandatangani dengan sertifikat berbayar dan tidak berasal dari toko aplikasi.

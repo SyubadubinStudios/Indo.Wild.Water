@@ -53,7 +53,8 @@ adb install -r src/IndoWildWater.Android/bin/Release/net10.0-android/com.syubadu
 ```
 
 That package carries the debug key of your computer. A release is signed with the studio's key, which is not in this
-repository; without it an update cannot replace an installed game:
+repository; without it an update cannot replace an installed game.
+The password file has two lines, the password of the store and that of the key:
 
 ```bash
 dotnet publish src/IndoWildWater.Android -c Release -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=<file> \

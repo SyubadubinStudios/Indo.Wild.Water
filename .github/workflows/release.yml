@@ -22,8 +22,8 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, rid: win-x64 }
-          # The oldest runner, so that the program also starts on distributions with an older glibc.
-          - { os: ubuntu-22.04, rid: linux-x64 }
+          # As old as the engine's library allows (glibc 2.39), not ubuntu-latest: what starts here also starts later.
+          - { os: ubuntu-24.04, rid: linux-x64 }
           - { os: macos-latest, rid: osx-arm64 }
           - { os: macos-latest, rid: osx-x64 }
     runs-on: ${{ matrix.os }}

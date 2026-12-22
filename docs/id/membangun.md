@@ -53,7 +53,8 @@ adb install -r src/IndoWildWater.Android/bin/Release/net10.0-android/com.syubadu
 ```
 
 Paket itu memakai kunci debug komputermu. Rilis ditandatangani dengan kunci studio, yang tidak ada di repositori ini; tanpa
-kunci itu pembaruan tidak bisa menggantikan gim yang sudah terpasang:
+kunci itu pembaruan tidak bisa menggantikan gim yang sudah terpasang. Berkas sandinya dua baris: sandi penyimpanan kunci, lalu
+sandi kuncinya:
 
 ```bash
 dotnet publish src/IndoWildWater.Android -c Release -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=<berkas> \

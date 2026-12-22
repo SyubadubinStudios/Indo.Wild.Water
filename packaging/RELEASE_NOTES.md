@@ -9,8 +9,8 @@ kode tantangan untuk adu waktu dengan teman. Gratis.
 |---|---|
 | Windows 10 / 11 (64 bit) | `IndoWildWater-0.1.0-windows-x64-setup.exe` |
 | macOS 14 ke atas | `…-macos-arm64.dmg` (Apple silicon), `…-macos-x64.dmg` (Intel) |
-| Ubuntu, Debian | `…-linux-x64.deb` |
-| Linux lain | `…-linux-x64.AppImage` |
+| Ubuntu 24.04, Debian 13 ke atas | `…-linux-x64.deb` |
+| Linux lain (glibc 2.39) | `…-linux-x64.AppImage` |
 | Android 8 ke atas | `…-android.apk` |
 
 **Yang perlu diketahui**

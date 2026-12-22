@@ -44,8 +44,8 @@ Free, for every system, from the **[latest release](https://github.com/Syubadubi
 |---|---|---|
 | Windows 10 or 11, 64 bit | `…-windows-x64-setup.exe` | Run it. No administrator needed. If SmartScreen objects: *More info*, *Run anyway* |
 | macOS 14 or later | `…-macos-arm64.dmg` (Apple silicon), `…-macos-x64.dmg` (Intel) | Drag the game to Applications. The first time: *System Settings, Privacy & Security, Open Anyway* |
-| Ubuntu, Debian | `…-linux-x64.deb` | `sudo apt install ./IndoWildWater-*.deb` |
-| Other Linux | `…-linux-x64.AppImage` | `chmod +x` it and start it. Needs a Vulkan driver |
+| Ubuntu 24.04, Debian 13 or later | `…-linux-x64.deb` | `sudo apt install ./IndoWildWater-*.deb` |
+| Other Linux | `…-linux-x64.AppImage` | `chmod +x` it and start it. Needs glibc 2.39 (Fedora 40, Mint 22) and a Vulkan driver |
 | Android 8 or later | `…-android.apk` | Open it and allow the installation |
 
 The warnings appear because the packages are not signed with a paid certificate and do not come from a store. An old

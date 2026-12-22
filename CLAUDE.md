@@ -22,7 +22,8 @@ dotnet test tests/IndoWildWater.Tests -c Release --filter "FullyQualifiedName~Su
 - Measure speed in the real window: `IndoWildWater.Desktop --play citarik:RiverRace:raft --bench 12 --profile <folder>`.
   `--profile` takes a folder and keeps the player's own progress out of it. Rebuild first, or the old program is measured.
 - On a device: `adb shell am start -n com.syubadubin.indowildwater/crc64bf0d906e375486f3.MainActivity --es play citarik:RiverRace:raft --ei bench 10`,
-  result in logcat under `IndoWildWater`.
+  result in logcat under `IndoWildWater`. Taps sent with `adb shell input tap` never reach Avalonia's controls; touch has to be
+  tested with a finger.
 - Installers: a tag `v*` runs `.github/workflows/release.yml` and makes a draft release. The APK is added by hand, signed with a
   key that is not in the repository. See `docs/en/building.md`.
 
