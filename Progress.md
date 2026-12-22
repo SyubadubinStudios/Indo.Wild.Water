@@ -57,8 +57,9 @@ resolution:
 - Android installs, starts, draws and opens its sound, but is too slow on that tablet to play well. No fast phone was
   available.
 - macOS and Linux: the release workflow installs the package and lets the game play itself. On GitHub's virtual Macs it ran
-  at 45 (Apple silicon) and 38 (Intel build) frames per second, quality Medium. Nobody has played on a real Mac or Linux
-  machine yet.
+  at 45 to 57 (Apple silicon) and 38 (Intel build) frames per second, quality Medium. GitHub's Linux machine has no
+  graphics chip; there the picture is right, but drawn by the processor at 10 frames per second, quality Low. Nobody has
+  played on a real Mac or Linux machine yet.
 - Nobody has listened to the sound; tests measure loudness, clipping and seams only.
 - Nobody but scripted riders has played whole runs.
 - No online play.
@@ -97,8 +98,9 @@ Sedang mencapainya di Uluwatu, 51,8 di Citarik, dan 57,3 di Mamberamo; Tinggi ha
 - Di Android gim terpasang, menyala, tergambar, dan membuka suaranya, tetapi terlalu lambat di tablet itu untuk dinikmati. Tidak ada
   ponsel kencang untuk mencobanya.
 - macOS dan Linux: alur rilis memasang paketnya lalu membiarkan gim bermain sendiri. Di Mac virtual GitHub gim berjalan 45
-  (Apple silicon) dan 38 (versi Intel) frame per detik, kualitas Sedang. Belum ada yang memainkannya di Mac atau mesin
-  Linux sungguhan.
+  sampai 57 (Apple silicon) dan 38 (versi Intel) frame per detik, kualitas Sedang. Mesin Linux GitHub tidak punya chip
+  grafis; gambarnya benar, tetapi digambar oleh prosesor, 10 frame per detik, kualitas Rendah. Belum ada yang memainkannya
+  di Mac atau mesin Linux sungguhan.
 - Suaranya belum didengarkan siapa pun; pengujian hanya mengukur kekerasan, clipping, dan sambungan.
 - Selain pemain buatan, belum ada yang memainkannya dari awal sampai akhir.
 - Belum ada permainan daring.

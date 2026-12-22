@@ -16,16 +16,16 @@ env:
 
 jobs:
   build:
-    name: ${{ matrix.rid }}
+    name: ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, rid: win-x64 }
+          - { os: windows-latest, name: win-x64, rids: win-x64 }
           # As old as the engine's library allows (glibc 2.39), not ubuntu-latest: what starts here also starts later.
-          - { os: ubuntu-24.04, rid: linux-x64 }
-          - { os: macos-latest, rid: osx-arm64 }
-          - { os: macos-latest, rid: osx-x64 }
+          - { os: ubuntu-24.04, name: linux-x64, rids: linux-x64 }
+          # Both Mac packages in one job: GitHub is often short of Macs, and this asks for one instead of two.
+          - { os: macos-latest, name: macos, rids: osx-arm64 osx-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -45,12 +45,13 @@ jobs:
 
       - name: Publish the game
         run: |
-          dotnet publish src/IndoWildWater.Desktop -c Release -r ${{ matrix.rid }} --self-contained -p:PublishReadyToRun=true -p:DebugType=none -o dist/app
-          rm -f dist/app/*.pdb dist/app/*.xml
+          for rid in ${{ matrix.rids }}; do
+            dotnet publish src/IndoWildWater.Desktop -c Release -r $rid --self-contained -p:PublishReadyToRun=true -p:DebugType=none -o dist/$rid
+            rm -f dist/$rid/*.pdb dist/$rid/*.xml
+          done
           echo "VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)" >> "$GITHUB_ENV"
 
       - name: Rules of the game
-        if: matrix.rid != 'osx-x64'
         run: dotnet test tests/IndoWildWater.Tests -c Release --filter "FullyQualifiedName~SurfTests|FullyQualifiedName~RiverTests|FullyQualifiedName~DataTests"
 
       - name: Installer (Windows)
@@ -58,19 +59,22 @@ jobs:
         run: |
           iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           [ -f "$iscc" ] || choco install innosetup --no-progress -y
-          MSYS_NO_PATHCONV=1 "$iscc" /Q "/DVersion=$VERSION" "/DSource=$(cygpath -w "$PWD/dist/app")" "/DOutput=$(cygpath -w "$PWD/dist/out")" 'packaging\windows\setup.iss'
+          MSYS_NO_PATHCONV=1 "$iscc" /Q "/DVersion=$VERSION" "/DSource=$(cygpath -w "$PWD/dist/win-x64")" "/DOutput=$(cygpath -w "$PWD/dist/out")" 'packaging\windows\setup.iss'
 
       - name: Installer (Linux)
         if: runner.os == 'Linux'
-        run: bash packaging/linux/build.sh "$VERSION" dist/app dist/out
+        run: bash packaging/linux/build.sh "$VERSION" dist/linux-x64 dist/out
 
       - name: Installer (macOS)
         if: runner.os == 'macOS'
-        run: bash packaging/macos/build.sh "$VERSION" "$(echo ${{ matrix.rid }} | cut -d- -f2)" dist/app dist/out
+        run: |
+          for rid in ${{ matrix.rids }}; do
+            bash packaging/macos/build.sh "$VERSION" "${rid#osx-}" dist/$rid dist/out
+          done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.rid }}
+          name: installer-${{ matrix.name }}
           path: dist/out/*
           if-no-files-found: error
 
@@ -92,23 +96,29 @@ jobs:
 
       - name: Install and play (macOS)
         if: runner.os == 'macOS'
-        timeout-minutes: 8
+        timeout-minutes: 14
         run: |
           mkdir -p dist/look
-          hdiutil attach dist/out/*.dmg -nobrowse -quiet
-          cp -R "/Volumes/Indo Wild Water/Indo Wild Water.app" "$RUNNER_TEMP/"
-          "$RUNNER_TEMP/Indo Wild Water.app/Contents/MacOS/IndoWildWater" --profile "$PWD/dist/profile" --play citarik:RiverRace:raft --bench 40 > dist/look/bench.txt 2>&1 &
-          game=$!
-          sleep 35; screencapture -x dist/look/macos-run.png || true
-          ( sleep 180; kill $game 2>/dev/null ) &
-          wait $game || echo "ended with $?" >> dist/look/bench.txt
-          cat dist/look/bench.txt
-          grep -q "fps" dist/look/bench.txt
+          for arch in arm64 x64; do
+            look=dist/look/macos-$arch
+            hdiutil attach dist/out/*-macos-$arch.dmg -nobrowse -quiet
+            rm -rf "$RUNNER_TEMP/Indo Wild Water.app"
+            cp -R "/Volumes/Indo Wild Water/Indo Wild Water.app" "$RUNNER_TEMP/"
+            hdiutil detach "/Volumes/Indo Wild Water" -force -quiet
+            "$RUNNER_TEMP/Indo Wild Water.app/Contents/MacOS/IndoWildWater" --profile "$PWD/dist/profile-$arch" --play citarik:RiverRace:raft --bench 40 > $look.txt 2>&1 &
+            game=$!
+            ( sleep 240; kill $game 2>/dev/null ) &
+            sleep 35; screencapture -x $look.png || true
+            wait $game || echo "ended with $?" >> $look.txt
+            cat $look.txt
+          done
+          grep -q "fps" dist/look/macos-arm64.txt
+          grep -q "fps" dist/look/macos-x64.txt
 
       - uses: actions/upload-artifact@v4
         if: always() && runner.os != 'Windows'
         with:
-          name: look-${{ matrix.rid }}
+          name: look-${{ matrix.name }}
           path: dist/look
           if-no-files-found: ignore
 
