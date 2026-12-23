@@ -21,6 +21,7 @@ dotnet test tests/IndoWildWater.Tests -c Release --filter "FullyQualifiedName~Su
   Their options are listed at the top of each `Program.cs`.
 - Measure speed in the real window: `IndoWildWater.Desktop --play citarik:RiverRace:raft --bench 12 --profile <folder>`.
   `--profile` takes a folder and keeps the player's own progress out of it. Rebuild first, or the old program is measured.
+  Leave the window in front: the game pauses when it loses focus, and the measurement then waits for ever.
 - On a device: `adb shell am start -n com.syubadubin.indowildwater/crc64bf0d906e375486f3.MainActivity --es play citarik:RiverRace:raft --ei bench 10`,
   result in logcat under `IndoWildWater`. Taps sent with `adb shell input tap` never reach Avalonia's controls; touch has to be
   tested with a finger.
